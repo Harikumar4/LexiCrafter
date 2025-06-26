@@ -1,5 +1,6 @@
 from docx import Document
 from fpdf import FPDF
+import pyttsx3
 import os
 
 def save_as_docx(title:str , text: str):
@@ -24,3 +25,18 @@ def save_as_pdf(title: str, text: str):
     pdf.output(filename)
 
     print("Pdf saved")
+
+
+def save_as_audio(text: str, title: str ) -> str:
+    if not text:
+        raise ValueError("No proofread text found in state")
+
+    filename = f"{title}.mp3"
+    engine = pyttsx3.init()
+    engine.setProperty("rate",150)
+    engine.save_to_file(text , filename)
+    engine.runAndWait()
+
+    print("Audio book saved")
+    return filename
+    

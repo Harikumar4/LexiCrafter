@@ -32,6 +32,7 @@ ENV/
 book_agent/Lib/
 book_agent/Scripts/
 book_agent/Include/
+book_agent/
 
 # PyInstaller
 #  Usually these files are written by a python script from a template
