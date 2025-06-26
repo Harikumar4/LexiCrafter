@@ -1,0 +1,26 @@
+from docx import Document
+from fpdf import FPDF
+import os
+
+def save_as_docx(title:str , text: str):
+    filename = f"{title}.docx"
+    doc = Document()
+    doc.add_heading(title,0)
+    for para in text.split("\n\n"):
+        doc.add_paragraph(para)
+    doc.save(filename)
+    print("Doc saved")
+
+def save_as_pdf(title: str, text: str):
+    filename = f"{title}.pdf"
+    pdf = FPDF()
+    pdf.add_page()
+    pdf.set_font("Arial",size=12)
+    pdf.set_title(title)
+
+    pdf.multi_cell(0,10,title+"\n",align="C")
+    for para in text.split("\n\n"):
+        pdf.multi_cell(0, 10, para + "\n")
+    pdf.output(filename)
+
+    print("Pdf saved")
