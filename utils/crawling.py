@@ -45,9 +45,9 @@ def get_top_crawlable_sites(query, needed=10):
             tried.add(url)
             if is_article_url(url) and is_crawlable(url):
                 found.append(url)
-                print(f"[+]{len(found)} Allowed: {url}")
+                print(f"{len(found)} Allowed: {url}")
             else:
-                print(f"[-] Skipped: {url}")
+                print(f"Skipped: {url}")
             if len(found) >= needed:
                 break
     return found
@@ -67,7 +67,7 @@ async def crawl_and_save_batch(urls, batch_size=5):
 
             for url, result in zip(batch, results):
                 if isinstance(result, Exception) or not result.success:
-                    print(f"[✗] Failed: {url}")
+                    print(f"Failed: {url}")
                     continue
 
                 markdown = ""
@@ -83,7 +83,7 @@ async def crawl_and_save_batch(urls, batch_size=5):
                     try:
                         with open(filename, "w", encoding="utf-8") as f:
                             f.write(markdown)
-                        print(f"[✓] Saved: {filename}")
+                        print(f"Saved: {filename}")
                     except Exception as e:
-                        print(f"[✗] Save error {url}: {e}")
+                        print(f"Save error {url}: {e}")
 

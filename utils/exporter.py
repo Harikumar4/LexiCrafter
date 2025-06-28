@@ -3,8 +3,14 @@ from fpdf import FPDF
 import pyttsx3
 import os
 
+OUTPUT_DIR = "books"
+
+def ensure_output_dir():
+    os.makedirs(OUTPUT_DIR, exist_ok=True)
+
 def save_as_docx(title:str , text: str):
-    filename = f"{title}.docx"
+    ensure_output_dir()
+    filename = os.path.join(OUTPUT_DIR, f"{title}.docx")
     doc = Document()
     doc.add_heading(title,0)
     for para in text.split("\n\n"):
@@ -13,7 +19,8 @@ def save_as_docx(title:str , text: str):
     print("Doc saved")
 
 def save_as_pdf(title: str, text: str):
-    filename = f"{title}.pdf"
+    ensure_output_dir()
+    filename = os.path.join(OUTPUT_DIR, f"{title}.pdf")
     pdf = FPDF()
     pdf.add_page()
     pdf.set_font("Arial",size=12)
@@ -31,7 +38,8 @@ def save_as_audio(text: str, title: str ) -> str:
     if not text:
         raise ValueError("No proofread text found in state")
 
-    filename = f"{title}.mp3"
+    ensure_output_dir()
+    filename = os.path.join(OUTPUT_DIR, f"{title}.mp3")
     engine = pyttsx3.init()
     engine.setProperty("rate",150)
     engine.save_to_file(text , filename)
