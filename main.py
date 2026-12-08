@@ -1,7 +1,5 @@
 from graph.book_flow import build_book_graph
 from dotenv import load_dotenv
-from tqdm import tqdm
-from utils.exporter import save_as_pdf , save_as_audio
 from utils.formatter import format_book_docx
 
 load_dotenv()
@@ -32,5 +30,3 @@ title = final_state["title"]
 chapters = final_state["chapter_text"].split("**Chapter ")[1:] 
 chapters = [f"**Chapter {c.strip()}" for c in chapters]
 format_book_docx(title, chapters)
-# save_as_pdf(title, final_state["proofread_text"])
-# save_as_audio(text, title)
